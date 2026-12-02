@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-11-25</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Wednesday, November 25, 2026</div>
+            <div class="meta">6 videos • uploaded 2026-11-25 • 6 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(6 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Harry_Dent<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="H87LvRwcG60">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=H87LvRwcG60" target="_blank">Don&#x27;t Trust This Rally: The Biggest Bubble in History Has Already Peaked | Harry Dent</a>
+                    </div>
+                    <div class="snippet-meta">interview • 47m 55s • @wtfinancepodcast • Nov 25, 2026 • 17,687 views • 259 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Harry Dent, Anthony Fazis</div>
+                    <div class="snippet-summary">In this episode, Harry Dent discusses the current market conditions, emphasizing that the longest and largest bubble in history is about to burst. He advises listeners to prepare for a significant downturn and suggests safe investment strategies during this period.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Every boom will end in a bust, and the current bubble is the largest in history.</li>
+                            <li>The market may have peaked recently, and a significant crash is expected within the next few years.</li>
+                            <li>Treasury bonds are the safest investment during a market downturn.</li>
+                            <li>Gold and silver have also bubbled and may not be safe havens during the upcoming crash.</li>
+                            <li>India is poised to lead the next global economic boom.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jensen Huang, Henry Ford, Peter Schiff</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> market bubbles, economic cycles, Treasury bonds, gold investments, AI boom, India&#x27;s economy</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The safest strategy is to exit the market and invest in Treasury bonds until the economic situation stabilizes.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Cramer<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="dtJS2uYAJNA">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=dtJS2uYAJNA" target="_blank">Stocks sharply lower: The Investment Committee shares its strategy</a>
+                    </div>
+                    <div class="snippet-meta">panel • 9m 54s • @cnbctelevision • Nov 25, 2026 • 109,828 views • 461 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> unnamed narrator</div>
+                    <div class="snippet-summary">The Investment Committee discusses the current state of the stock market, focusing on rising borrowing costs and the implications for various companies. They analyze specific stocks and sectors, particularly in relation to AI and market liquidity.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Borrowing costs and yields are increasing, affecting investment strategies.</li>
+                            <li>The market is prioritizing liquidity over demand despite strong earnings reports.</li>
+                            <li>CoreWeave is currently shut out of the debt markets.</li>
+                            <li>Analysts are often the last to recognize changes in market cycles.</li>
+                            <li>The AI sector is facing uncertainty, impacting stock valuations.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jim, Jensen Wong</p>
+                        <p><strong>Organizations:</strong> CoreWeave, Oracle, NVIDIA, Analog Devices, Hewlett-Packard, Dell</p>
+                        <p><strong>Topics:</strong> market trends, debt levels, investment strategies, AI sector, liquidity concerns</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Investors should be cautious and prioritize protecting cash in the current market environment.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Lyn_Alden<span class="channel-count">(2 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="Vn3OqB3J9XI">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=Vn3OqB3J9XI" target="_blank">&quot;My URGENT UPDATE To All Investors&quot; - Lyn Alden</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 14m 24s • @wealthycrypto • Nov 25, 2026 • 3,066 views</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Lyn Alden</div>
+                    <div class="snippet-summary">Lyn Alden discusses the current state of the economy, the impact of AI investments, and the potential risks associated with private credit markets. She emphasizes the importance of being aware of market dynamics and the implications for investors.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Despite financial stress on consumers, economic growth is sustained by government spending and AI investments.</li>
+                            <li>The AI investment boom may face a significant decline as competition increases.</li>
+                            <li>Investors in private credit may face liquidity issues if too many attempt withdrawals simultaneously.</li>
+                            <li>The semiconductor sector may experience a downturn as expectations become too high.</li>
+                            <li>AI technology will continue to advance, with decreasing processing costs and fierce competition.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> None</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> AI investment, economic growth, financial markets, private credit, semiconductors</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Investors should be cautious about the sustainability of the AI investment boom and the risks associated with private credit markets.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="fQ22vbChsbQ">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=fQ22vbChsbQ" target="_blank">Lyn Alden: Now We Know Why They Crashed Bitcoin On Purpose</a>
+                    </div>
+                    <div class="snippet-meta">interview • 25m 19s • Crypto Talks • Nov 25, 2026 • 16,267 views • 322 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Lyn Alden</div>
+                    <div class="snippet-summary">In this episode, Lyn Alden discusses the current state of Bitcoin and the broader crypto market, highlighting potential risks and future predictions. She emphasizes the importance of adoption and liquidity in determining Bitcoin&#x27;s future value.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Bitcoin is highly correlated with liquidity, impacting its market performance.</li>
+                            <li>The broader crypto space is experiencing structural stagnation.</li>
+                            <li>Bitcoin&#x27;s adoption problem could become evident if it doesn&#x27;t regain $125,000 in five years.</li>
+                            <li>Diversification across asset classes can mitigate risks in volatile markets.</li>
+                            <li>The S&amp;P 500 may face consolidation risks due to its concentration in mega-cap AI companies.</li>
+                            <li>Gold has become overcrowded, leading to volatility in its price.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Michael Saylor, Sam Callahan</p>
+                        <p><strong>Organizations:</strong> Coin Telegraph, Lyn Alden Investment Strategy, Ego Death Capital, Bitcoin Magazine</p>
+                        <p><strong>Topics:</strong> Bitcoin market analysis, crypto adoption, S&amp;P 500 risks, gold volatility, AI market impact</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> If Bitcoin does not surpass $125,000 by 2031, it may indicate an adoption problem.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Martin_Armstrong_economist<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="jOJV98hAQB0">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=jOJV98hAQB0" target="_blank">Martin Armstrong | Economic Forecaster | The Cycle of War, Iran, and 2032</a>
+                    </div>
+                    <div class="snippet-meta">interview • 18m 51s • @goldreserve-i7o • Nov 25, 2026 • 3,114 views • 22 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Martin Armstrong</div>
+                    <div class="snippet-summary">Martin Armstrong discusses the historical patterns of economic cycles and their implications for the future, particularly focusing on the gold market and the potential impact of geopolitical conflicts, especially involving Iran. He warns of significant economic challenges ahead, including stagflation in the U.S. and a potential depression in Europe by 2032.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Armstrong identifies a recurring 8.6-year economic cycle linked to major financial panics.</li>
+                            <li>He predicts that 2032 will be a significant turning point for the global economy.</li>
+                            <li>The conflict involving Iran could disrupt energy supplies and push oil prices above $200.</li>
+                            <li>Gulf countries may face sovereign debt crises if oil infrastructure is damaged.</li>
+                            <li>Historical patterns suggest that wars often emerge during economic downturns.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Cary Grant, Jim Fisk, Emperor Tacitus</p>
+                        <p><strong>Organizations:</strong> PWC East</p>
+                        <p><strong>Topics:</strong> economic cycles, gold market, Iran conflict, financial instability, energy supply</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The global financial landscape is approaching a critical period influenced by currency debasement and geopolitical conflicts.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Michael_Oliver<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="1vh4GsC441o">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=1vh4GsC441o" target="_blank">Michael Oliver: “We Were Wrong” on Silver’s Timing</a>
+                    </div>
+                    <div class="snippet-meta">interview • 39m 51s • @soarfinancially • Nov 25, 2026 • 86,042 views • 1,475 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Michael Oliver</div>
+                    <div class="snippet-summary">In this episode, Michael Oliver discusses the current state of precious metals, particularly gold and silver, and their market dynamics. He also shares insights on the bond market and the broader economic implications for investors.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Gold and silver have experienced significant corrections but are expected to rebound.</li>
+                            <li>The recent market behavior is comparable to the 2008 financial crisis.</li>
+                            <li>Silver&#x27;s price movements are influenced by its historical price confinement.</li>
+                            <li>The bond market is experiencing panic, with yields expected to rise.</li>
+                            <li>Investors are shifting from stocks to gold and silver as safer alternatives.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Kai</p>
+                        <p><strong>Organizations:</strong> Momentum Structural Analysis, Kalshi</p>
+                        <p><strong>Topics:</strong> gold, silver, market trends, investing strategies, bond market</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The current market corrections in precious metals are temporary, and a significant rebound is anticipated.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-02 16:01:36
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
