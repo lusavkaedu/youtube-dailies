@@ -326,6 +326,17 @@
         }
     }
 
+    // Sign-in shared with other pages (the dashboard's Playlist Viewer), so
+    // there is one implementation and one cached token.
+    window.YTAuth = {
+        loadStoredToken: loadStoredToken,
+        requestToken: requestToken,
+        clearStoredToken: clearStoredToken,
+        token: function () { return accessToken; },
+        sleep: sleep,
+        DELAY_MS: DELAY_MS
+    };
+
     // --- init ---
     function init() {
         bar = document.getElementById('plBar');
