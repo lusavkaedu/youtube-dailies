@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-12-05</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Saturday, December 05, 2026</div>
+            <div class="meta">6 videos • uploaded 2026-12-05 • 6 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(2 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="HgJn15mPjCo">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=HgJn15mPjCo" target="_blank">BREAKING: IRAN SHOOTS DOWN U.S. F-16 IN THE STRAIT OF HORMUZ - w/ Malcolm Nance</a>
+                    </div>
+                    <div class="snippet-meta">panel • 65m 43s • @marionawfal • Dec 05, 2026 • 35,422 views • 2,178 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Malcolm Nance, Brandon</div>
+                    <div class="snippet-summary">This episode discusses the recent incident where an F-16 was reportedly shot down in the Strait of Hormuz, exploring the implications for U.S.-Iran relations and military strategy. The speakers analyze the potential causes and consequences of the incident, including the possibility of friendly fire and the strategic calculations of Iran.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The Pentagon believes an F-16 was shot down, not due to malfunction.</li>
+                            <li>The pilot was rescued by an unmanned naval vessel.</li>
+                            <li>Iran may have used a loitering munition to shoot down the F-16.</li>
+                            <li>There are indications that the F-16 was shot down in Omani airspace.</li>
+                            <li>The incident could signify a shift in Iran&#x27;s military strategy.</li>
+                            <li>Trump&#x27;s response suggests he may not want to escalate tensions further.</li>
+                            <li>The operational tempo of U.S. forces is wearing down personnel.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Trump, Mario, Professor Pape, Admiral Cooper, Bobby, Larry Johnson, Colonel Aguilar, Avi</p>
+                        <p><strong>Organizations:</strong> Pentagon, CBS, CNN, Wall Street Journal</p>
+                        <p><strong>Topics:</strong> Iran, F-16 downing, U.S. military, Strait of Hormuz, escalation, friendly fire, loitering munitions</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The incident highlights the precarious nature of U.S.-Iran relations and the potential for miscalculations in a highly volatile region.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">RaymondIbrahim-HW<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="MlYIYy4QO2E">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=MlYIYy4QO2E" target="_blank">The Clips the Media Hopes You Never See | Ray Reacts</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 145m 2s • @raymondibrahim-hw • Dec 05, 2026 • 19,215 views • 1,239 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Ray</div>
+                    <div class="snippet-summary">In this episode, Ray reacts to various media clips discussing the intersection of Islam, politics, and societal issues in America and abroad. He critiques the disconnect between official narratives and public sentiment regarding religious freedom and immigration.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>There is a significant disconnect in American society regarding religious freedom and public sentiment towards Islam.</li>
+                            <li>Islam is perceived as aggressive and hostile by many in the West, leading to tensions.</li>
+                            <li>Western leaders often fail to address the persecution of Christians in Muslim-majority countries.</li>
+                            <li>The rise of Islam in Western nations is seen as a threat by some, while others view it as a cultural enrichment.</li>
+                            <li>Political correctness often prevents honest discussions about the implications of immigration and religious diversity.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> None</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> media clips, Islam, religious freedom, American society, political correctness, immigration, cultural identity</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The West&#x27;s lack of conviction in its own values allows aggressive ideologies like Islam to gain ground.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(4 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">CanadianBitcoiners<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="Q2r6Pg6iAM4">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=Q2r6Pg6iAM4" target="_blank">bitcoin needs to solve this quantum problem now</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 21m 32s • @canadianbitcoiners • Dec 05, 2026 • 112 views • 22 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> unnamed narrator</div>
+                    <div class="snippet-summary">This episode discusses the current challenges Bitcoin faces, particularly regarding its price drop and the looming threat of quantum computing. The speaker emphasizes the need for immediate action and consensus within the Bitcoin community to address these issues.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Bitcoin&#x27;s price has dropped below $50,000, causing concern among investors.</li>
+                            <li>Recent market behavior indicates a significant capitulation among newer investors.</li>
+                            <li>The threat of quantum computing is becoming more pressing and needs to be addressed now.</li>
+                            <li>Financial advisors are increasingly selling Bitcoin due to its poor performance.</li>
+                            <li>There is a lack of clear plans and deliverables from the Bitcoin development community regarding quantum resistance.</li>
+                            <li>The community must engage in serious discussions about Bitcoin&#x27;s future and potential solutions.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jeff Kendrick, Brian Armstrong, Adam Back, Jameson Lopp, Phil Geiger, Nick Carter, Peter Wuille, Matt Corallo</p>
+                        <p><strong>Organizations:</strong> Cloudflare, Financial Times, Glassnode, Standard Chartered, BlackRock, Coinbase, Meta Planet, Jefferies, IBM, Starkware, Fireblocks</p>
+                        <p><strong>Topics:</strong> Bitcoin price, quantum threat, ETF impact, market behavior, investment strategies</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Bitcoin must act swiftly to address the quantum threat and regain investor confidence.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="sWx-8AdvApY">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=sWx-8AdvApY" target="_blank">AMERICANS $19.1 TRILLION IN DEBT, AI BUBBLE COULD TRIGGER A CRASH – w/ Prof. Steve Hanke</a>
+                    </div>
+                    <div class="snippet-meta">interview • 23m 38s • @marionawfal • Dec 05, 2026 • 3,276 views • 219 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Weichert, Prof. Steve Hanke</div>
+                    <div class="snippet-summary">In this episode, Brandon Weichert interviews Professor Steve Hanke about the current state of the US economy, the implications of rising household debt, and the potential risks associated with AI investments. They discuss the possibility of a recession and the need for a constitutional debt break to address ongoing fiscal issues.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Household debt has risen significantly, indicating economic stress.</li>
+                            <li>AI has been a major driver of the economy, but its decline could lead to a recession.</li>
+                            <li>Bitcoin is viewed as a highly speculative asset with no fundamental value.</li>
+                            <li>The US government is facing a serious debt problem that cannot continue indefinitely.</li>
+                            <li>Interest payments on federal debt are consuming a large portion of tax revenues.</li>
+                            <li>A constitutional convention is proposed to implement a debt break similar to Switzerland&#x27;s.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Mario Knauf, Herb Stein, Larry Johnson, Anthony Aguillard</p>
+                        <p><strong>Organizations:</strong> Johns Hopkins University, OpenAI, Nvidia, Fortune</p>
+                        <p><strong>Topics:</strong> US debt, AI impact, Bitcoin speculation, economic trends, financial crisis risks, government spending</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The US economy is at risk of a financial crisis if current trends in debt and AI investment continue unchecked.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">eurodollaruniversity<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="N56-lpMQgBs">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=N56-lpMQgBs" target="_blank">WTF Is Happening To The U.S. Economy?!</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 30m 2s • @eurodollaruniversity • Dec 05, 2026 • 6,627 views • 405 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> unnamed narrator</div>
+                    <div class="snippet-summary">This episode discusses the recent U.S. payroll report and its implications for the economy, particularly focusing on the labor market and commodity prices. The narrator argues that the data suggests a growth scare rather than resilience in the economy.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The November payroll report showed a negative job growth of minus six thousand.</li>
+                            <li>Downward revisions to previous months indicate a weakening labor market.</li>
+                            <li>Commodity markets are reacting to signs of a broader economic downturn.</li>
+                            <li>The Federal Reserve is likely to raise interest rates despite negative payroll data.</li>
+                            <li>The economy is experiencing a growth scare rather than a recovery.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Kevin Warsh, Jerome Powell, Trump</p>
+                        <p><strong>Organizations:</strong> Bureau of Labor Statistics, Federal Reserve</p>
+                        <p><strong>Topics:</strong> U.S. economy, labor market, Federal Reserve, commodities, AI bubble</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The labor market is more fragile than previously thought, and the Federal Reserve&#x27;s actions may not align with the actual economic conditions.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Cramer<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="Zsf9PKhffXU">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=Zsf9PKhffXU" target="_blank">Mad Money 12/4/26 | Audio Only</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 44m 22s • @cnbctelevision • Dec 05, 2026 • 1,178 views • 24 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Jim Cramer</div>
+                    <div class="snippet-summary">In this episode, Jim Cramer discusses the importance of picking individual stocks over index funds and shares strategies for building a successful investment portfolio. He emphasizes the need for personal knowledge and research when selecting stocks to achieve long-term growth.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Picking individual stocks can lead to greater wealth than relying solely on index funds.</li>
+                            <li>Investors should allocate half of their portfolio to index funds and the other half to individual stocks.</li>
+                            <li>Successful investing requires personal knowledge about the companies behind the stocks.</li>
+                            <li>Cyclicals and speculative stocks should be avoided for long-term investments.</li>
+                            <li>Secular growth stocks are essential for surviving economic downturns.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jacob Green, Glenn, Kelly, Lois, Dean, Albert, Thomas, Zachary, Michael, Mimi, David, John, Jack</p>
+                        <p><strong>Organizations:</strong> Goldman Sachs, CNBC</p>
+                        <p><strong>Topics:</strong> stock picking, index funds, investment strategies, portfolio management, growth stocks</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Investors can achieve significant returns by focusing on individual stocks while maintaining a portion of their portfolio in index funds for safety.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-05 04:02:24
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
