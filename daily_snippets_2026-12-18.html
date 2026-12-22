@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-12-18</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Friday, December 18, 2026</div>
+            <div class="meta">4 videos • uploaded 2026-12-18 • 4 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Martin_Armstrong_economist<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="GRTo9l_blxI">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=GRTo9l_blxI" target="_blank">Martin Armstrong: The Iran War Just Became Even More Expensive—And It&#x27;s Not Over</a>
+                    </div>
+                    <div class="snippet-meta">interview • 53m 54s • @dialogueworks01 • Dec 18, 2026 • 51,053 views • 1,945 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Martin Armstrong</div>
+                    <div class="snippet-summary">In this episode, Martin Armstrong discusses the implications of the Iran War on US politics and the economy, particularly in light of the midterm elections. He argues that Iran has emerged victorious in the geopolitical landscape, while also addressing the corruption within the Trump administration and the challenges facing the Democrats.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Iran has won in the current geopolitical situation.</li>
+                            <li>Trump&#x27;s ego and influence from Netanyahu have complicated US involvement in the Iran War.</li>
+                            <li>The Democrats are likely to reverse Trump&#x27;s policies, impacting funding for the Middle East.</li>
+                            <li>The Gulf States are realigning their strategies due to reduced US support.</li>
+                            <li>Sanctions have historically failed to bring about regime change.</li>
+                            <li>The energy crisis will worsen, leading to potential food shortages.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, Netanyahu, Kushner, RFK, Susie Wiles, Robert Maxwell, Bill Gates, Marine Le Pen, Zelensky, Bolsonaro, Scott Bessent</p>
+                        <p><strong>Organizations:</strong> Mossad</p>
+                        <p><strong>Topics:</strong> Iran War, US Politics, Middle East, Corruption, Energy Crisis, Economic Issues</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Iran has politically strengthened its position in the Middle East, contrary to US expectations.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(3 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Cramer<span class="channel-count">(2 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="E9R6GNsYujg">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=E9R6GNsYujg" target="_blank">Cramer on Nvidia, Amazon&#x27;s Breakout Potential, &amp; the Challenges Facing Rideshare Companies 12/17/26</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 44m 20s • @cnbctelevision • Dec 18, 2026 • 18,936 views • 152 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Cramer</div>
+                    <div class="snippet-summary">In this episode, Cramer discusses the recent stock rally driven by the absence of bad news, focusing on Nvidia&#x27;s performance and Amazon&#x27;s AI advancements. He also analyzes the challenges facing rideshare companies like Uber and Lyft amid increasing competition from robo-taxis.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Nvidia&#x27;s stock rallied 11.75% due to favorable Senate hearings.</li>
+                            <li>Amazon&#x27;s AWS is its biggest profit driver, with expected growth of 40%.</li>
+                            <li>Uber&#x27;s stock struggles despite strong earnings due to concerns over competition from robo-taxis.</li>
+                            <li>Waymo and Tesla are emerging as significant competitors in the rideshare market.</li>
+                            <li>Cramer believes Amazon is due for a breakout due to its AI advancements.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Howard Lutnick, Scott Bessent, Jensen Wong, Alice Wong, Elon Musk, Andy Jassy, Jeff Bezos, Stuart Miller, Meg O&#x27;Neil</p>
+                        <p><strong>Organizations:</strong> Amazon, Nvidia, Oracle, Anthropic, Uber, Lyft, Waymo, Tesla, Micron, Lennar, Johnson &amp; Johnson, Colgate</p>
+                        <p><strong>Topics:</strong> Nvidia stock rally, Amazon AI strategy, Uber and Lyft challenges, Senate hearings, Robo-taxi competition, Market volatility</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Cramer emphasizes the importance of diversification in investment portfolios, especially during volatile market conditions.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="QJXoKrf9PKs">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=QJXoKrf9PKs" target="_blank">Jim Cramer Admits Tesla Robotaxi Will End Uber &amp; Waymo</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 10m 46s • @solvingthemoneyproblem • Dec 18, 2026 • 43,474 views • 1,725 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Jim Cramer</div>
+                    <div class="snippet-summary">Jim Cramer discusses the potential impact of Tesla&#x27;s robotaxi service on Uber and Waymo, highlighting Tesla&#x27;s competitive advantages. He also shares thoughts on investing in SpaceX for future generations.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Tesla&#x27;s robotaxis will significantly undercut Uber&#x27;s pricing.</li>
+                            <li>Waymo lacks the scale to compete with Tesla&#x27;s rapid rollout.</li>
+                            <li>Uber is likely to create roadblocks against the adoption of autonomy.</li>
+                            <li>Tesla&#x27;s production capacity allows for rapid market saturation.</li>
+                            <li>Investing in SpaceX could yield long-term benefits similar to historical railroad bonds.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Elon Musk</p>
+                        <p><strong>Organizations:</strong> Uber, Waymo, Tesla, SpaceX, Wells Fargo, MoffettNathanson</p>
+                        <p><strong>Topics:</strong> Tesla robotaxi, Uber competition, Waymo challenges, SpaceX investment</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Tesla&#x27;s robotaxi service will dominate the market, leaving Uber and Waymo at a significant disadvantage.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Kevin_Muir<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="drjG03kHYro">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=drjG03kHYro" target="_blank">It&#x27;s A Bear Market (ft. special guest Kevin Muir)</a>
+                    </div>
+                    <div class="snippet-meta">interview • 45m 16s • The Macro Trading Floor • Dec 18, 2026 • 12,545 views • 189 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Alfonso Peccatiello, Brent Donnelly, Kevin Muir</div>
+                    <div class="snippet-summary">In this episode, Kevin Muir discusses the implications of current fiscal policies and the AI investment boom on market profitability and potential risks. The conversation explores how these factors may lead to a bear market and the challenges of sustaining capital expenditures.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The government can fill economic gaps through spending, impacting private sector credit.</li>
+                            <li>Current profits are inflated due to a massive CapEx boom driven by AI investments.</li>
+                            <li>The market is misinterpreting the sustainability of current profit levels.</li>
+                            <li>Tighter financial conditions may hinder future CapEx funding.</li>
+                            <li>The Fed is likely to remain hawkish, impacting economic stability.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jim Leitner, Charlie Munger, Marty Zweig, Dariel Perkins, Mark Rowan</p>
+                        <p><strong>Organizations:</strong> RBC, Macro Tourist, Amazon, Google, Nvidia, Apollo, TS Lombard</p>
+                        <p><strong>Topics:</strong> bear market, AI bubble, CapEx, government spending, inflation, credit risk</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The combination of a tightening Fed and an unsustainable CapEx boom could lead to a significant market downturn.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-22 13:40:09
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
