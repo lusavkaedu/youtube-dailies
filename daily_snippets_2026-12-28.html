@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-12-28</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Monday, December 28, 2026</div>
+            <div class="meta">4 videos • uploaded 2026-12-28 • 4 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(4 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorYakovenko<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="L6yhfUJi3os">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=L6yhfUJi3os" target="_blank">В СЕРБИИ УНИКАЛЬНЫЙ ЭКСПЕРИМЕНТ: ИСТОЧНИК ВЛАСТИ - СТУДЕНТЫ</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 85m 29s • @igoryakovenko • Dec 28, 2026 • 12,719 views • 2,222 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Яковенко</div>
+                    <div class="snippet-summary">В этом эпизоде Игорь Яковенко обсуждает текущие события в России и Украине, включая последствия войны и выборы в Сербии, где студенты стали источником власти. Он также анализирует международные реакции на эти события.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Рождественское перемирие закончилось, и Россия возобновила атаки на Украину.</li>
+                            <li>На выборах в Сербии победил кандидат от студенческого списка Радомир Саичич.</li>
+                            <li>Студенческие союзы стали источником власти в Сербии, что является уникальным экспериментом.</li>
+                            <li>Россия теряет территории на поле боя, по мнению НАТО.</li>
+                            <li>Британский премьер Бёрним предложил передать Украине замороженные российские активы.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Зеленский, Радомир Саичич, Александр Шапич, Милош Вучич, Марка Рюта, Энди Бёрним</p>
+                        <p><strong>Organizations:</strong> Тактическое ракетное вооружение, НАТО</p>
+                        <p><strong>Topics:</strong> война в Украине, выборы в Сербии, студенческое движение, российская политика, международные отношения</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Ситуация в Сербии и Украине демонстрирует новые формы власти и сопротивления, которые могут изменить политический ландшафт в регионе.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(3 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="wyR9xp14koE">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=wyR9xp14koE" target="_blank">U.S. GENERAL WARNS CHINA COULD CUT OFF INSULIN AND ANTIBIOTICS – Robert Spalding &amp; Peter Alexander</a>
+                    </div>
+                    <div class="snippet-meta">panel • 57m 1s • @marionawfal • Dec 28, 2026 • 23,258 views • 527 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Weichert, Peter Alexander, Robert Spalding</div>
+                    <div class="snippet-summary">This episode discusses the implications of China&#x27;s rise as a global power and its impact on U.S. foreign policy, particularly in terms of economic competition and national security. The speakers analyze the challenges posed by China&#x27;s state-directed policies and the U.S. response to these developments.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>China is viewed as an existential threat to the U.S. due to its economic and political strategies.</li>
+                            <li>The U.S. has lost significant manufacturing capabilities to China over the past 30 years.</li>
+                            <li>Tariffs have not weakened China&#x27;s export economy but may allow some U.S. industries to return.</li>
+                            <li>The U.S. political system has failed to address the economic challenges posed by China.</li>
+                            <li>China&#x27;s government maintains a closer alignment with its people&#x27;s interests compared to U.S. elites.</li>
+                            <li>The U.S. needs to reassess its foreign policy to better compete with China&#x27;s rise.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Mario Nawful, Graham Allison, Xi Jinping, Scott Bessent, Eamon Fingleton</p>
+                        <p><strong>Organizations:</strong> Z-Ben Advisors</p>
+                        <p><strong>Topics:</strong> U.S.-China relations, economic competition, national security, trade policies, supply chain issues, human rights, geopolitical strategy</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The relationship between the U.S. and China is complex, requiring a nuanced understanding of both nations&#x27; policies and the need for the U.S. to realign its strategies to address the challenges posed by China.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="SpKRr_YKtS4">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=SpKRr_YKtS4" target="_blank">BREAKING: 3 BEIRUT STRIKES REPORTED, TARGET UNKNOWN. ISRAEL DENIES INVOLVEMENT – w/ Joshua Landis</a>
+                    </div>
+                    <div class="snippet-meta">interview • 50m 9s • @marionawfal • Dec 28, 2026 • 28,258 views • 558 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Ward, Joshua Landis</div>
+                    <div class="snippet-summary">This episode discusses the recent Israeli airstrikes in Lebanon and the implications for Hezbollah and the Lebanese government. It also explores the dynamics of Israeli domestic politics and its impact on regional stability.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Israel has initiated a limited assassination campaign in Lebanon.</li>
+                            <li>The domestic situation in Lebanon is deteriorating, resembling a civil war.</li>
+                            <li>Eisenhot is trying to assert his toughness amid accusations of being soft.</li>
+                            <li>The Israeli right-wing is increasingly radicalized and influential.</li>
+                            <li>There are concerns about the potential for civil war in Israel.</li>
+                            <li>Hezbollah&#x27;s position is complicated by the weakening of the Lebanese government.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Gotti Eisenhot, Netanyahu, Shyel Ben, Galani, Sutub, Yitzhak Rabin</p>
+                        <p><strong>Organizations:</strong> Center for Middle East Studies, Hezbollah</p>
+                        <p><strong>Topics:</strong> Israeli strikes, Lebanon situation, Hezbollah, Israeli politics, Syria involvement, Iran relations</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The ongoing Israeli actions in Lebanon could escalate tensions and destabilize the region further.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="KdmGSI6YUsw">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=KdmGSI6YUsw" target="_blank">MASSIVE EXPLOSIONS IN BEIRUT LEBANON, ISRAEL DENIES RESPONSIBILITY</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 67m 10s • @marionawfal • Dec 28, 2026 • 91,642 views • 1,868 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> unnamed narrator</div>
+                    <div class="snippet-summary">The episode discusses the recent explosions in Beirut, Lebanon, and the potential implications of Israeli strikes and Hezbollah&#x27;s response. It explores various theories regarding the motivations behind the strikes and the geopolitical context surrounding them.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Israel has denied responsibility for the recent strikes in Beirut despite evidence pointing towards their involvement.</li>
+                            <li>The explosions may have been an accident or related to a warehouse fire rather than an assassination attempt.</li>
+                            <li>There are conflicting reports about the nature of the explosions, with some suggesting they were caused by flammable materials.</li>
+                            <li>The situation in Lebanon is tense, with fears of escalation between Israel and Hezbollah.</li>
+                            <li>The US is unlikely to be involved in strikes against Hezbollah due to the potential backlash.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Jeff Bezos, Trump, Hassan Nasrallah, Rafik Hariri, Eizenkot, Itamar Ben-Gvir, Aaron David Miller, Mario, Joshua, Professor Landis</p>
+                        <p><strong>Organizations:</strong> Hezbollah, Israel, Iran, US, Axios, Channel 12</p>
+                        <p><strong>Topics:</strong> Beirut explosions, Israel strikes, Hezbollah, Iran retaliation, US involvement, Middle East tensions</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The explosions in Beirut are likely not an assassination attempt but rather an accident or a targeted strike with unclear motivations.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-28 13:02:39
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
