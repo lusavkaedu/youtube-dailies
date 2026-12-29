@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-12-29</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Tuesday, December 29, 2026</div>
+            <div class="meta">9 videos • uploaded 2026-12-29 • 9 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(4 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorYakovenko<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="CbvSQ0Q0g3k">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=CbvSQ0Q0g3k" target="_blank">ТРЕТЬЯ ВОЙНА ТРАМПА: КАКОВЫ ЕЕ ЦЕЛИ И ПОСЛЕДСТВИЯ</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 61m 25s • @igoryakovenko • Dec 29, 2026 • 13,352 views • 2,570 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Яковенко</div>
+                    <div class="snippet-summary">В этом эпизоде Игорь Яковенко обсуждает недавние события, связанные с действиями Трампа против Кубы и извинениями Путина перед Финляндией. Он анализирует реакцию международного сообщества и последствия этих действий.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Путин извинился перед Стубом за инцидент с ракетой.</li>
+                            <li>Российские СМИ не упоминают о извинениях Путина.</li>
+                            <li>Трамп утверждает, что Куба представляет угрозу для США.</li>
+                            <li>Нет доказательств, что Куба собирается нападать на США.</li>
+                            <li>Международное сообщество критикует действия Трампа как нарушение права.</li>
+                            <li>Большинство американцев не поддерживают военное вмешательство в Кубу.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Владимир Путин, Александр Стуб, Дональд Трамп, Мигель Диас Канел, Рауль Кастро, Сергей Аратович Грабский, Орландо Перес, Штефан Корнелиус, Эммануэль Макрон</p>
+                        <p><strong>Organizations:</strong> BBC, РИА, ФРГ</p>
+                        <p><strong>Topics:</strong> Трамп и Куба, Путин и Финляндия, Международное право, Кубинский режим, Американская политика</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Действия Трампа против Кубы не имеют обоснования и не приведут к улучшению ситуации для кубинского народа.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(3 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="4MmQtZ2Vt30">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=4MmQtZ2Vt30" target="_blank">MICHAEL YON WARNS OF FALSE FLAG ATTACK ON FLORIDA AS TRUMP BOMBS CUBA</a>
+                    </div>
+                    <div class="snippet-meta">interview • 60m 0s • @marionawfal • Dec 29, 2026 • 59,681 views • 1,458 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Weichert, Michael Yan</div>
+                    <div class="snippet-summary">In this episode, Brandon Weichert interviews Michael Yan about the geopolitical implications of Cuba and the potential for a false flag attack in Florida. They discuss the strategic importance of Cuba, the involvement of China and Zionism, and the broader context of U.S. foreign policy.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Michael Yan warns of a potential false flag attack in Florida related to U.S. actions in Cuba.</li>
+                            <li>Cuba is viewed as a strategic location in the geopolitical game involving China and Zionism.</li>
+                            <li>The U.S. may be using demographic warfare to influence migration patterns from Cuba and Haiti.</li>
+                            <li>There is a historical precedent for U.S. intervention in Mexico, which could lead to military action against cartels.</li>
+                            <li>The Greater Israel project is seen as extending beyond the Middle East to include Cuba and Florida.</li>
+                            <li>China&#x27;s ambitions in the region are linked to controlling vital waterways and resources.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Trump, Bobby Jones, Jack Maxey, Eric Prince, Claudia Sheinbaum, Paul Wolfowitz, Benjamin Franklin, Andrew Jackson</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> Cuba, False Flag, Geopolitics, China, Zionism, Mexico, Migration</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The geopolitical landscape is shifting towards a post-American world, with Cuba and Florida at the center of a larger strategic game.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="4hnhmQhK7X4">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=4hnhmQhK7X4" target="_blank">I ASKED RON PAUL IF TRUMP BOMBED CUBA TO DISTRACT FROM THE EPSTEIN FILES</a>
+                    </div>
+                    <div class="snippet-meta">interview • 32m 12s • @marionawfal • Dec 29, 2026 • 66,139 views • 1,523 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Ron Paul</div>
+                    <div class="snippet-summary">In this episode, Ron Paul discusses the implications of Trump&#x27;s military actions in Cuba and the potential motivations behind them, particularly in relation to the Epstein files. He reflects on the unpredictability of Trump&#x27;s presidency and the historical context of US foreign policy.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Trump may use military action to distract from the Epstein files.</li>
+                            <li>There is skepticism about Trump&#x27;s control over foreign policy decisions.</li>
+                            <li>Historically, US presidents have not seriously considered military strikes against Cuba.</li>
+                            <li>The cycle of US military intervention is seen as inevitable.</li>
+                            <li>The influence of the military-industrial complex is a significant factor in US foreign policy.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, Bill Clinton, Thomas Massie, Melania Trump, Grover Cleveland, Martin Luther King, Bobby Kennedy</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> Trump&#x27;s foreign policy, Cuba conflict, Epstein files, US military actions, Congressional dynamics</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The current political and military strategies are unlikely to change without a significant shift in public attitude.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="4_7B1Tt5wnQ">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=4_7B1Tt5wnQ" target="_blank">TRUMP FACES IMPEACHMENT AFTER BOMBING CUBA WITHOUT CONGRESSIONAL APPROVAL – w/ Bobby Jones</a>
+                    </div>
+                    <div class="snippet-meta">interview • 59m 33s • @marionawfal • Dec 29, 2026 • 96,090 views • 2,764 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Weichert, Bobby Jones</div>
+                    <div class="snippet-summary">This episode discusses the recent bombing of a drone facility in Cuba by the US without Congressional approval and the implications for Trump&#x27;s presidency and foreign policy. The speakers analyze the motivations behind the bombing and its potential consequences for US politics and international relations.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The bombing of Cuba was a distraction from Trump&#x27;s legal troubles.</li>
+                            <li>Trump&#x27;s military actions lack a coherent strategy or justification.</li>
+                            <li>Congress was not informed about the military action against Cuba.</li>
+                            <li>The US military&#x27;s involvement in Cuba is politically motivated.</li>
+                            <li>Trump&#x27;s administration is characterized by a lack of negotiation and a shoot-first approach.</li>
+                            <li>There is a growing concern about the implications of US foreign policy on global stability.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, Marco Rubio, J.D. Vance, Colin Powell, Raul Castro, Ghislaine Maxwell, Ro Khanna, Xi Jinping, Putin</p>
+                        <p><strong>Organizations:</strong> vfrl.org</p>
+                        <p><strong>Topics:</strong> Cuba bombing, Trump impeachment, US foreign policy, military actions, political distractions, Congressional oversight</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The episode concludes that Trump&#x27;s actions in Cuba are part of a broader pattern of using military force to distract from domestic issues and that this approach poses risks for both US politics and international relations.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(2 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Bianco<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="IObmvYwTAaA">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=IObmvYwTAaA" target="_blank">Jim Bianco Warns: Inflation Is Not Going Back to 2%</a>
+                    </div>
+                    <div class="snippet-meta">interview • 8m 52s • @davidlinreportclips • Dec 29, 2026 • 3,265 views • 31 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Jim Bianco</div>
+                    <div class="snippet-summary">In this episode, Jim Bianco discusses the persistent inflation in the U.S. economy and argues that it is a choice influenced by deglobalization and protectionist policies. He critiques Wall Street&#x27;s expectations for inflation to return to 2% and highlights the implications for various sectors.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Inflation expectations are often inaccurate and do not predict future outcomes.</li>
+                            <li>The average inflation rate has doubled since COVID due to changes in goods pricing.</li>
+                            <li>The choice to de-globalize is keeping prices of goods high.</li>
+                            <li>Protectionist measures, like banning Chinese electric vehicles, contribute to inflation.</li>
+                            <li>There is inconsistency in how competition is applied across different sectors.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> President Trump, Dennis Gartman</p>
+                        <p><strong>Organizations:</strong> Congress, Nvidia</p>
+                        <p><strong>Topics:</strong> inflation, Fed policy, interest rates, deglobalization, manufacturing jobs</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> We are in a three percent inflation world, contrary to Wall Street&#x27;s predictions.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Cramer<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="U_A77q9C064">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=U_A77q9C064" target="_blank">Mad Money: Cramer Shares His Framework For Investing 12/28/26 - Audio Only</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 44m 23s • @cnbctelevision • Dec 29, 2026 • 7,053 views • 49 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Jim Cramer</div>
+                    <div class="snippet-summary">In this episode, Jim Cramer shares his framework for investing, emphasizing the importance of understanding personal goals and maintaining discipline in stock selection. He discusses various strategies for managing investments and the emotional aspects of trading.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Investors must know their objectives before selecting stocks.</li>
+                            <li>There is no one-size-fits-all approach to investing.</li>
+                            <li>Discipline and a clear framework are essential for successful investing.</li>
+                            <li>Investors should be flexible and ready to change their strategies as market conditions evolve.</li>
+                            <li>Listening to company executives can provide valuable insights into stock performance.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Tony, Rambo, Joe, Marc Benioff</p>
+                        <p><strong>Organizations:</strong> CNBC, CNBC Investing Club</p>
+                        <p><strong>Topics:</strong> investing philosophy, stock market strategies, risk management, emotional investing, portfolio management</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Understanding your personal investment goals is crucial for making informed stock selections.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">RUSSIA<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorLipsits_1950<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="jTVGaT6ik8E">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=jTVGaT6ik8E" target="_blank">LIPSITS: YULIA LITVINENKO INTERVIEW 12/23/2026</a>
+                    </div>
+                    <div class="snippet-meta">interview • 35m 31s • @igorlipsits_1950 • Dec 29, 2026 • 5,594 views • 648 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Липсиц, Yulia Litvinenko</div>
+                    <div class="snippet-summary">In this episode, Igor Lipsits discusses the current state of the Russian economy, the implications of Putin&#x27;s policies, and the challenges faced by both Russia and Ukraine. The conversation also touches on the potential for economic growth in Ukraine and the broader European context.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Putin is indifferent to the suffering of the Russian people.</li>
+                            <li>The Russian state exists for itself, not for its citizens.</li>
+                            <li>Economic growth in Ukraine is likely to come from the military industry.</li>
+                            <li>Europe faces a financial dilemma in supporting Ukraine while satisfying its own voters.</li>
+                            <li>Russia&#x27;s historical model of wealth is based on colonization.</li>
+                            <li>The aging population presents new economic opportunities.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Vladimir Vladimirovich, Solzhenitsyn, Comrade Stalin, Yeltsin, Tinkov, Yevgeny Alexeyevich Kiselyov, Clint Eastwood</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> Russian economy, Putin&#x27;s policies, war impact, social issues, European Union, demographic challenges, military industry</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The future of Russia&#x27;s economy and political structure remains uncertain, heavily influenced by its historical context and current leadership.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">OTHER<span class="topic-count">(2 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorYakovenko<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="5BKUPEPvQ7g">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=5BKUPEPvQ7g" target="_blank">ГИ ДЕБОР «ОБЩЕСТВО СПЕКТАКЛЯ | ФИЛОСОФСКАЯ РЕПЛИКА-14.</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 27m 40s • @igoryakovenko • Dec 29, 2026 • 9,316 views • 526 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Яковенко</div>
+                    <div class="snippet-summary">Эпизод посвящён философии Ги Де Бора и его концепции &#x27;общества спектакля&#x27;, а также влиянию его идей на социальные протесты 1968 года во Франции. Игорь Яковенко анализирует основные положения теории и её актуальность в современном обществе.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Ги Де Бор критиковал как западное, так и советское общество.</li>
+                            <li>Теория общества спектакля описывает утрату непосредственности в общественных отношениях.</li>
+                            <li>Спектакль превращает реального человека в потребителя иллюзий.</li>
+                            <li>Ситуационизм предлагает активное участие в создании ситуаций для преодоления отчуждения.</li>
+                            <li>Современные рекламные практики являются проявлением общества спектакля.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Ги Де Бор, Че Гевара</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> общество спектакля, критика капитализма, ситуационизм, социальные протесты, политическая теория</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Идеи Ги Де Бора остаются актуальными и могут быть полезны для понимания современного общества.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Doomberg<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="r1M5El5kdWg">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=r1M5El5kdWg" target="_blank">AI Has Escaped the Lab. Doomberg Warns of What Comes Next | Doomberg</a>
+                    </div>
+                    <div class="snippet-meta">interview • 27m 9s • @libertyandfinance • Dec 29, 2026 • 6,267 views • 186 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Kaiser Johnson, Doomberg</div>
+                    <div class="snippet-summary">In this episode, Doomberg discusses the implications of AI superintelligence on geopolitics and the energy sector, as well as the potential societal changes that may arise from these advancements. The conversation also touches on financial strategies in the context of an evolving economic landscape influenced by AI.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The US may have achieved superintelligence, which could impact national security and geopolitical dynamics.</li>
+                            <li>AI advancements could lead to significant increases in energy extraction efficiency, particularly in the natural gas sector.</li>
+                            <li>The transition to AI-driven abundance raises ethical and societal questions about human purpose and value.</li>
+                            <li>Doomberg predicts that the value of authentically human experiences will increase as AI takes over more tasks.</li>
+                            <li>There is a risk of increased warfare as nations adapt to the new realities of AI and superintelligence.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Elijah Johnson, Jensen Wang, Trump</p>
+                        <p><strong>Organizations:</strong> Doomberg</p>
+                        <p><strong>Topics:</strong> AI superintelligence, geopolitics, energy sector, natural gas, financial strategy</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The era of AI presents both profound opportunities and significant risks that society must navigate carefully.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-29 13:04:04
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
