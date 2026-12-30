@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2026-12-30</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Wednesday, December 30, 2026</div>
+            <div class="meta">8 videos • uploaded 2026-12-30 • 8 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(5 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorYakovenko<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="74j9nB6fuoc">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=74j9nB6fuoc" target="_blank">ПОЛИТИЧЕСКАЯ ДЕМЕНЦИЯ</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 72m 56s • @igoryakovenko • Dec 30, 2026 • 12,073 views • 2,127 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Яковенко</div>
+                    <div class="snippet-summary">Эпизод посвящён размышлениям Игоря Яковенко о текущей политической ситуации в мире, включая войну в Украине и действия Трампа в отношении Кубы. Обсуждаются темы политической деменции и неадекватности лидеров.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Трамп и Путин демонстрируют признаки политической деменции.</li>
+                            <li>Куба не представляет угрозы для США, несмотря на действия Трампа.</li>
+                            <li>Отсутствие свободных выборов на Кубе делает их невозможными.</li>
+                            <li>Явка на выборах на Кубе упала до исторического минимума.</li>
+                            <li>Трамп не имеет четкого плана действий после удара по Кубе.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Трамп, Путин, Рауль Кастро, Марк Рубио, Саддам Хусейн, Навальный, Ельцин, Горбачёв, Мадуро</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> политическая деменция, война в Украине, Куба, Трамп, Путин, выборы</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Политическая деменция лидеров, таких как Трамп и Путин, приводит к непредсказуемым и опасным последствиям.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(3 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="O7TOU3yJq2E">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=O7TOU3yJq2E" target="_blank">&quot;IF YOU&#x27;RE WEAK, TRUMP WILL COME FOR YOU&quot; – Trita Parsi</a>
+                    </div>
+                    <div class="snippet-meta">interview • 6m 19s • @marionawfal • Dec 30, 2026 • 7,994 views • 90 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Trita Parsi</div>
+                    <div class="snippet-summary">In this episode, Trita Parsi discusses the implications of US foreign policy under Trump, particularly regarding Iran and Cuba. He highlights the potential for increased military action and regional instability as a result of current pressures on these nations.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Trump will target those perceived as weak, leading to military actions.</li>
+                            <li>The US blockade on Cuba is a precursor to potential military intervention.</li>
+                            <li>Iran is reacting to US pressures in Iraq and Lebanon, risking regional instability.</li>
+                            <li>Tom Barrack is viewed by Iran as a target due to his involvement in Iraq.</li>
+                            <li>Trump&#x27;s claims about the Iran deal are not credible and serve to control the narrative.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Trump, Tom Barrack, JD Vance, Rubio, Hexthe, Cooper</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> US foreign policy, Iran, Cuba, Middle East conflict, Trump administration</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The current US strategy risks escalating tensions in the Middle East and could lead to significant conflict.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="tnzkmwWUAy8">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=tnzkmwWUAy8" target="_blank">TRUMP DEMANDED CUBA’S OIL, MINES &amp; REGIME CHANGE — THEY REFUSED AND GOT BOMBED | PETER KORNBLUH</a>
+                    </div>
+                    <div class="snippet-meta">interview • 47m 20s • @marionawfal • Dec 30, 2026 • 54,501 views • 1,347 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Weichert, Peter Kornbluh</div>
+                    <div class="snippet-summary">This episode discusses the recent bombing of Cuba and the underlying motivations behind Trump&#x27;s aggressive foreign policy towards the island. Peter Kornbluh provides insights into the historical context of US-Cuba relations and the implications of Trump&#x27;s actions.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Trump&#x27;s bombing of Cuba is an attempt to assert control over its resources.</li>
+                            <li>The US has a history of coercive diplomacy towards Cuba dating back to the Platt Amendment.</li>
+                            <li>Trump&#x27;s approach to Cuba is driven by a desire for legacy and power rather than national security.</li>
+                            <li>The Cuban government is resisting US demands for capitulation.</li>
+                            <li>The American public largely opposes military action against Cuba.</li>
+                            <li>Cuba is undergoing economic reforms despite US sanctions.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, George Washington, Henry Kissinger, Raul Castro, Fidel Castro, Steve Bannon, Marco Rubio, Claudia Sheinbaum, William LeoGrande</p>
+                        <p><strong>Organizations:</strong> National Security Archive, NSA</p>
+                        <p><strong>Topics:</strong> Cuba, Trump&#x27;s policies, US foreign relations, Cuban revolution, military intervention, economic sanctions</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Trump&#x27;s aggressive tactics towards Cuba could reignite revolutionary sentiments and destabilize the region.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="9jH_oqfiG9M">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=9jH_oqfiG9M" target="_blank">LAWMAKERS CALL FOR TRUMP TO BE IMPEACHED OVER CUBA AS DEMOCRATS PREPARE TO TAKE POWER| Justin Snyder</a>
+                    </div>
+                    <div class="snippet-meta">panel • 54m 56s • @marionawfal • Dec 30, 2026 • 33,598 views • 811 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Brandon Ward, Justin Snyder</div>
+                    <div class="snippet-summary">The episode discusses the political implications of Trump&#x27;s actions regarding Cuba and the potential for impeachment as Democrats prepare to take power. The speakers analyze the motivations behind Trump&#x27;s revival of election fraud claims and the dynamics within the Republican Party.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Trump is reviving election fraud allegations to distract from his failures.</li>
+                            <li>The media is fueling conspiracy theories for ratings.</li>
+                            <li>There are concerns about Trump&#x27;s potential actions on January 3rd.</li>
+                            <li>Impeachment is unlikely without sufficient Senate votes.</li>
+                            <li>The Cuban military strikes may be a diversion from domestic issues.</li>
+                            <li>Democrats are preparing to investigate Trump&#x27;s financial dealings.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, John Solomon, Peter Navarro, Marco Rubio, Cass Sunstein, Samantha Power, Glenn Beck, Alex Jones, Ro Khanna, Sheldon Whitehouse, Rick Scott, Byron Donald, Kevin McCarthy, Joe Scarborough, Abdul Sayed, Jared Kushner</p>
+                        <p><strong>Organizations:</strong> We the Brandon, Substack, CIA, DNI, RAV, World Liberty Financial, Gillan Capital</p>
+                        <p><strong>Topics:</strong> Trump impeachment, Cuba military strikes, Election fraud allegations, Republican party dynamics, Democratic strategies, Foreign policy</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The political landscape is shifting, and Trump&#x27;s actions may lead to significant consequences for both him and the Republican Party.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">eurodollaruniversity<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="t5TxLbGYCfA">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=t5TxLbGYCfA" target="_blank">The World Isn&#x27;t Prepared for What&#x27;s Happening in China</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 20m 54s • @eurodollaruniversity • Dec 30, 2026 • 39,441 views • 912 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> unnamed narrator</div>
+                    <div class="snippet-summary">This episode discusses the ongoing economic crisis in China, highlighting the risks in the bond market, the struggles of the property sector, and the government&#x27;s attempts to maintain control amidst declining public confidence. It draws parallels with Japan&#x27;s economic stagnation in the 1990s, suggesting a potential flatline future for China&#x27;s economy.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>China&#x27;s economic crisis is manifesting in public control measures and declining market confidence.</li>
+                            <li>The central bank is warning about irrational trading in government bonds as yields hit record lows.</li>
+                            <li>China&#x27;s property market is expected to continue declining, with estimates suggesting it may not bottom until 2029 or later.</li>
+                            <li>The government is prioritizing stability and control over public gatherings as economic conditions worsen.</li>
+                            <li>China&#x27;s banking sector is facing a balance sheet recession, with banks reluctant to lend and borrowers focused on repairing finances.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> None</p>
+                        <p><strong>Organizations:</strong> People&#x27;s Bank of China, Monetary Metals, Vanke, Science City Guangzhou Investment Group</p>
+                        <p><strong>Topics:</strong> China&#x27;s economy, credit crisis, property market, public control, political stability</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> China is likely facing a prolonged period of economic stagnation rather than a dramatic collapse or takeover.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">topic_Jim_Cramer<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="xawBje-9Lc0">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=xawBje-9Lc0" target="_blank">Cramer on Long-Term Investing, the Bond Market &amp; Market Corrections</a>
+                    </div>
+                    <div class="snippet-meta">monologue • 44m 23s • @cnbctelevision • Dec 30, 2026 • 7,815 views • 55 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Jim Cramer</div>
+                    <div class="snippet-summary">In this episode, Jim Cramer discusses the importance of long-term investing strategies, the bond market&#x27;s influence on stocks, and how to prepare for market corrections. He emphasizes the need for discipline and understanding in stock selection.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Investors should focus on best of breed companies even if they have to pay a premium.</li>
+                            <li>The bond market is crucial for understanding stock market trends.</li>
+                            <li>Patience is essential when holding quality stocks during downturns.</li>
+                            <li>Selling stocks based on hope is a mistake; investors should rely on reason.</li>
+                            <li>Unexplained executive resignations often indicate deeper issues within a company.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Tim Cook</p>
+                        <p><strong>Organizations:</strong> CNBC</p>
+                        <p><strong>Topics:</strong> long-term investing, bond market, market corrections, best of breed stocks, investment strategies</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Investing requires discipline, a focus on quality, and an understanding of market dynamics.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">RUSSIA<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorLipsits_1950<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="I4P9LgHfN8M">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=I4P9LgHfN8M" target="_blank">LIPSIC: INTERVIEW FOR THE &quot;7X7 HORIZONTAL RUSSIA&quot; CHANNEL 12/29/2026</a>
+                    </div>
+                    <div class="snippet-meta">interview • 45m 31s • @igorlipsits_1950 • Dec 30, 2026 • 11,247 views • 1,001 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Marina Skorikova, Игорь Липсиц</div>
+                    <div class="snippet-summary">In this episode, economist Igor Lipsits discusses the economic consequences of the ongoing war in Russia and the changes in consumer behavior and living standards in 2026. The conversation highlights the stark divide in wealth and the psychological impact on the population as they navigate a declining economy.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Approximately 20% of Russia&#x27;s population is benefiting economically from the war.</li>
+                            <li>Sales of second-hand clothing and cars have significantly increased as people adapt to economic hardships.</li>
+                            <li>Rising utility bills and taxes are expected to further strain family budgets in 2027.</li>
+                            <li>Many Russians are experiencing hidden unemployment and job insecurity despite official low unemployment figures.</li>
+                            <li>The government is implementing state price regulation reminiscent of Soviet-era practices.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> None</p>
+                        <p><strong>Organizations:</strong> Public Opinion Foundation, Higher School of Economics</p>
+                        <p><strong>Topics:</strong> Russian economy, war impact, living standards, consumer behavior, employment trends</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The ongoing war and economic decline are leading to a significant deterioration in living standards for many Russians.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">OTHER<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">RaymondIbrahim-HW<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="eNbC4efoPQw">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=eNbC4efoPQw" target="_blank">Ottomans Invade Christendom | Raymond Ibrahim &amp; Apostate Prophet</a>
+                    </div>
+                    <div class="snippet-meta">interview • 187m 31s • @raymondibrahim-hw • Dec 30, 2026 • 26,497 views • 1,404 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Raymond Ibrahim, Apostate Prophet</div>
+                    <div class="snippet-summary">The episode discusses the historical context of the Ottoman Empire&#x27;s expansion into Europe, focusing on the conquests and the cultural implications of these events. It highlights key figures, battles, and the perception of Islam in relation to the West.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The Ottomans were seen as invaders by the Christians they conquered.</li>
+                            <li>The concept of jihad was central to the Ottoman expansion.</li>
+                            <li>Vlad the Impaler is portrayed as a complex historical figure who fought against the Ottomans.</li>
+                            <li>The fall of Constantinople marked a significant turning point in Christian-Muslim relations.</li>
+                            <li>The Janissaries were a product of the Ottoman practice of taking Christian boys for military service.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Tulsi Gabbard, Rob Schneider, David Kazaja, Muhammad, Timur, Vlad the Impaler, Scanderbeg, Saladin, Hajj Amin al-Husaini, John Hunyadi, Murat II, Mehmed II</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> Ottoman Empire, Islam and the West, Crusades, Historical figures, Cultural perceptions</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The historical narrative surrounding the Ottoman Empire&#x27;s conquests reveals a complex interplay of cultural, religious, and political factors that continue to influence perceptions of Islam and the West today.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2026-12-30 13:17:38
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
