@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Snippets - 2027-01-02</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #FFF1E0;
+            color: #3E474F;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 32px 0;
+            border-bottom: 3px solid #3E474F;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .header .date {
+            font-size: 18px;
+            color: #66737D;
+        }
+        .header .meta {
+            font-size: 14px;
+            color: #66737D;
+            margin-top: 12px;
+        }
+        .topic-section {
+            margin-bottom: 40px;
+        }
+        .topic-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 2px solid #F2DFCE;
+            margin-bottom: 24px;
+            color: #3E474F;
+        }
+        .channel-section {
+            margin-bottom: 28px;
+        }
+        .channel-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .snippet-card {
+            background: #FFF9F5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #FCD0AF;
+        }
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .snippet-title a {
+            color: #0D7680;
+            text-decoration: none;
+        }
+        .snippet-title a:hover {
+            text-decoration: underline;
+        }
+        .snippet-meta {
+            font-size: 13px;
+            color: #66737D;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .snippet-speakers {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .snippet-speakers strong {
+            color: #3E474F;
+        }
+        .snippet-summary {
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .snippet-claims {
+            margin-bottom: 16px;
+        }
+        .snippet-claims-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3E474F;
+        }
+        .snippet-claims ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .snippet-claims li {
+            font-size: 14px;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .snippet-claims li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0D7680;
+        }
+        .snippet-details {
+            font-size: 13px;
+            color: #66737D;
+            border-top: 1px solid #F2DFCE;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .snippet-details p {
+            margin-bottom: 4px;
+        }
+        .snippet-conclusion {
+            font-size: 14px;
+            font-style: italic;
+            color: #3E474F;
+            background: #F2DFCE;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid #F2DFCE;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #66737D;
+        }
+        .site-nav {
+            text-align: center;
+            margin-top: 12px;
+        }
+        .site-nav a {
+            color: #0D7680;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+        /* Collapsible sections */
+        details {
+            margin-bottom: 8px;
+        }
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details summary::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.2s;
+            font-size: 12px;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .topic-details {
+            border: 1px solid #F2DFCE;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #FFF9F5;
+        }
+        .topic-summary {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 20px;
+            color: #3E474F;
+            background: #F2DFCE;
+            border-radius: 8px;
+        }
+        .topic-details[open] .topic-summary {
+            border-radius: 8px 8px 0 0;
+        }
+        .topic-count {
+            font-size: 14px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .topic-content {
+            padding: 16px 20px;
+        }
+        .channel-details {
+            border: 1px solid #FCD0AF;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .channel-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0D7680;
+            padding: 12px 16px;
+            background: #FFF9F5;
+            border-radius: 6px;
+        }
+        .channel-details[open] .channel-summary {
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1px solid #FCD0AF;
+        }
+        .channel-count {
+            font-size: 13px;
+            font-weight: normal;
+            color: #66737D;
+            margin-left: 8px;
+        }
+        .channel-content {
+            padding: 12px 16px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .snippet-card {
+                padding: 16px;
+            }
+        }
+        /* Add-to-playlist UI */
+        .snippet-card { position: relative; }
+        .snippet-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .snippet-check input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .snippet-card.selected {
+            box-shadow: inset 4px 0 0 #0D7680;
+            background: #FFFCF8;
+        }
+        .snippet-status {
+            position: absolute;
+            top: 14px;
+            right: 40px;
+            font-size: 14px;
+            color: #66737D;
+            min-width: 90px;
+            text-align: right;
+        }
+        .snippet-status.ok { color: #0D7680; }
+        .snippet-status.err { color: #c0392b; }
+        .playlist-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #3E474F;
+            color: #FFF;
+            padding: 12px 24px;
+            z-index: 100;
+            display: none;
+            font-family: Georgia, "Times New Roman", serif;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+        }
+        .playlist-bar.visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .playlist-bar-msg { font-size: 15px; }
+        .playlist-bar button {
+            background: #0D7680;
+            color: #FFF;
+            border: 0;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .playlist-bar button:disabled {
+            background: #66737D;
+            cursor: not-allowed;
+        }
+        body.has-bar { padding-bottom: 80px; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Snippets</h1>
+            <div class="date">Saturday, January 02, 2027</div>
+            <div class="meta">8 videos • uploaded 2027-01-02 • 8 videos</div>
+            <div class="site-nav"><a href="search.html">🔍 Search all snippets</a></div>
+        </div>
+        <details class="topic-details">
+            <summary class="topic-summary">POLITICS<span class="topic-count">(6 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">DanielDavisDeepDive<span class="channel-count">(3 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="TNm6Eo7tBYs">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=TNm6Eo7tBYs" target="_blank">Larry Johnson: Massive US Airstrikes on Iran</a>
+                    </div>
+                    <div class="snippet-meta">panel • 17m 19s • @danieldavisdeepdive • Jan 02, 2027 • 104,363 views • 4,193 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Larry Johnson, Professor Mirante, Gary, Jackie</div>
+                    <div class="snippet-summary">This episode discusses the recent escalation of military actions involving Iran and the implications for US foreign policy. The speakers analyze the strategic decisions made by Iran and the potential consequences for Israel and the United States.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Iran has launched a significant number of attacks on multiple countries in the region.</li>
+                            <li>The Iranian Revolutionary Guard has initiated operation Fatah al-Mubin, aiming for a clear victory.</li>
+                            <li>The US military may struggle to sustain operations due to limited munitions.</li>
+                            <li>Iran is prepared for a prolonged conflict and will not stop until Israel surrenders.</li>
+                            <li>The political ramifications of Trump&#x27;s military decisions could lead to impeachment.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Donald Trump, Trey Yanks, Hakeem Jeffries, Rokan, Tucker Carlson, Senators Cassidy, Mike Lee, Nima Al-Khorshid, Eisenkot, Netanyahu</p>
+                        <p><strong>Organizations:</strong> Iranian Revolutionary Guard, United States Navy</p>
+                        <p><strong>Topics:</strong> US airstrikes, Iran conflict, military operations, political implications, international relations</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The ongoing conflict is likely to escalate further, with significant implications for US military presence and political stability.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="220B8Yxhm_k">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=220B8Yxhm_k" target="_blank">BREAKING: Massive US Airstrikes Underway in Iran | Prof Marandi, Lt Col Daniel Davis, Larry Johnson</a>
+                    </div>
+                    <div class="snippet-meta">panel • 96m 54s • @danieldavisdeepdive • Jan 02, 2027 • 334,381 views • 9,415 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Prof Marandi, Lt Col Daniel Davis, Larry Johnson</div>
+                    <div class="snippet-summary">The episode discusses the recent escalation of military conflict between the United States and Iran, including airstrikes and the potential implications for global energy markets and US politics. The speakers analyze the statements from both sides and the broader geopolitical consequences of the renewed hostilities.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The US has launched extensive airstrikes against Iran involving hundreds of warplanes.</li>
+                            <li>Iran has vowed to retaliate against any US strikes on its nuclear facilities.</li>
+                            <li>The conflict could devastate global energy markets and lead to increased oil prices.</li>
+                            <li>Iran is prepared for a prolonged conflict and has shifted its military strategy.</li>
+                            <li>President Trump&#x27;s statements regarding Iran&#x27;s nuclear capabilities are disputed by the speakers.</li>
+                            <li>The US military may struggle to sustain operations due to resource limitations.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> General Qasem Soleimani, Barack Hussein Obama, Donald Trump, Mostafa Khamenei, Ali Khamenei, Mojtaba Khamenei, Hakeem Jeffries, Rokana, Trey Yingst, Jay Clayton, Pete Hegseth, John Ratcliffe, Admiral Cooper</p>
+                        <p><strong>Organizations:</strong> Pentagon, White House, Islamic Republic of Iran</p>
+                        <p><strong>Topics:</strong> US-Iran conflict, military operations, energy markets, nuclear weapons, Middle East tensions, political implications</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The renewed conflict between the US and Iran is likely to escalate further, with significant implications for regional stability and global energy markets.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="XcCgFGuxUT4">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=XcCgFGuxUT4" target="_blank">Prof Marandi: Iran will Be &quot;Very Heavy Handed Responding to US Strikes&quot;</a>
+                    </div>
+                    <div class="snippet-meta">interview • 19m 40s • @danieldavisdeepdive • Jan 02, 2027 • 194,647 views • 5,945 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Professor Marandi</div>
+                    <div class="snippet-summary">Professor Marandi discusses the escalating tensions between Iran and the United States, particularly in light of recent attacks and military readiness in Iran. He predicts a heavy-handed response from Iran and the potential for a broader regional conflict.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Iran has been on full alert for 48 hours due to expected US strikes.</li>
+                            <li>The Iranian military is prepared for a regional war and will continue to escalate attacks.</li>
+                            <li>Iran aims to inflict significant pain on the US and its allies to change their calculations.</li>
+                            <li>The Iranian government has shifted to a wartime economy and is preparing for prolonged conflict.</li>
+                            <li>Iran&#x27;s objectives include targeting US economic assets in the region.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> President Trump, Ayatollah Ali Khamenei, Nima Alhorshid, Larry Johnson</p>
+                        <p><strong>Organizations:</strong> Supreme National Security Council, IRGC</p>
+                        <p><strong>Topics:</strong> Iran, US strikes, regional war, Israeli targets, oil prices</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Iran is determined to respond aggressively to US actions and will not seek a ceasefire.
+                    </div>
+                </div>
+                    </div>
+                </details>
+                <details class="channel-details">
+                    <summary class="channel-summary">MarioNawfal<span class="channel-count">(3 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="WIk3pfEc17A">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=WIk3pfEc17A" target="_blank">&quot;MORE INTENSE THAN IT WAS AT THE HEIGHT OF THE 40-DAY WAR&quot; – Trita Parsi on Tehran</a>
+                    </div>
+                    <div class="snippet-meta">interview • 6m 1s • @marionawfal • Jan 02, 2027 • 81,256 views • 1,110 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Trita Parsi</div>
+                    <div class="snippet-summary">Trita Parsi discusses the current escalation in Iran and the implications for US foreign policy and regional dynamics. He highlights the failure of the blockade strategy and the shifting alliances in the Middle East.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>The blockade on Iran has led to a massive escalation rather than capitulation.</li>
+                            <li>Iran is better prepared for potential leadership assassinations than in the past.</li>
+                            <li>Recent meetings among foreign ministers signify a shift towards Iran&#x27;s central role in the region.</li>
+                            <li>The US Congress missed an opportunity to defund the war, extending it instead.</li>
+                            <li>Iran has not yet targeted energy infrastructure in the GCC states.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Trump, Netanyahu, Eisenkot, Mario</p>
+                        <p><strong>Organizations:</strong> White House, Congress</p>
+                        <p><strong>Topics:</strong> Iran escalation, US foreign policy, Middle East dynamics, Israeli strategy, regional alliances</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The current situation indicates a significant shift in regional power dynamics, with Iran becoming more central rather than isolated.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="PxAJjMjfEhs">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=PxAJjMjfEhs" target="_blank">U.S. &amp; ISRAEL STRIKE IRAN AS REPORTS EMERGE OF AN ASSASSINATION ATTEMPT ON MOJTABA KHAMENEI</a>
+                    </div>
+                    <div class="snippet-meta">panel • 6m 1s • @marionawfal • Jan 02, 2027 • 31,392 views • 584 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Malcolm Nance, Bobby, Senior Chief</div>
+                    <div class="snippet-summary">The episode discusses recent military actions involving Israel and Iran, including an attempted assassination of Mujtaba Khamenei. The speakers analyze the implications of these events and the potential motivations behind them.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Israeli media reports suggest the assassination attempt on Mujtaba Khamenei may have been successful.</li>
+                            <li>There is a belief that Iran&#x27;s military capabilities are being underestimated.</li>
+                            <li>The U.S. may be using the conflict to bolster political standing.</li>
+                            <li>The strikes targeted multiple cities in Iran, indicating a broad military strategy.</li>
+                            <li>The IRGC is described as a significant threat in the context of regional stability.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Mujtaba Khamenei, Donald Trump, Maggie Haberman, Netanyahu, Tucker Carlson</p>
+                        <p><strong>Organizations:</strong> IRGC</p>
+                        <p><strong>Topics:</strong> Iran conflict, Israeli strikes, assassination attempts, U.S. involvement, military strategy</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The situation is rapidly evolving, with significant implications for U.S.-Iran relations.
+                    </div>
+                </div>
+                <div class="snippet-card" data-video-id="ecLW35ViKHU">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=ecLW35ViKHU" target="_blank">&quot;THE BIGGEST OBJECTIVE IS TO KEEP HIM IN POWER THROUGH 2029&quot; – Robert Pape</a>
+                    </div>
+                    <div class="snippet-meta">interview • 6m 34s • @marionawfal • Jan 02, 2027 • 21,358 views • 354 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Robert Pape</div>
+                    <div class="snippet-summary">In this episode, Robert Pape discusses the political landscape surrounding Trump&#x27;s potential impeachment and the implications of U.S. actions towards Iran. He emphasizes the feeding frenzy of Washington politics and the risks of escalation in the Middle East.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Trump is likely to be impeached regardless of his actions.</li>
+                            <li>The political dynamics in Washington resemble a feeding frenzy.</li>
+                            <li>Iran has warned that any aggression will be met with a strong response.</li>
+                            <li>All three militaries involved are on high alert and ready for escalation.</li>
+                            <li>The situation is precarious, with potential for major conflict.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Trump, Nixon, JD Vance, Epstein, Mario</p>
+                        <p><strong>Organizations:</strong> Iran</p>
+                        <p><strong>Topics:</strong> Trump impeachment, Iran response, political dynamics, escalation risks, Washington politics</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The political and military landscape is highly volatile, with significant risks of escalation.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">INVESTING<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">RebelCapitalistInterviews<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="L_OC26UbSA8">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=L_OC26UbSA8" target="_blank">The 2027 Gold Opportunity Most Investors Have Never Heard Of</a>
+                    </div>
+                    <div class="snippet-meta">interview • 71m 31s • @rebelcapitalistinterviews • Jan 02, 2027 • 9,508 views • 197 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> George, Brett Heath</div>
+                    <div class="snippet-summary">In this episode, George interviews Brett Heath, CEO of Metalla Royalty, discussing the unique aspects of the royalty business in gold mining and the impact of AI on investment strategies. They explore market dynamics, risks, and the future potential of mining investments.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Metalla Royalty focuses on acquiring royalties on high-quality mining assets.</li>
+                            <li>The royalty business allows for non-dilutive interests in mining assets.</li>
+                            <li>AI is being leveraged to enhance decision-making and efficiency in investment analysis.</li>
+                            <li>The market heavily discounts development assets, creating opportunities for future value realization.</li>
+                            <li>Gold price fluctuations significantly impact the revenue and valuation of royalty companies.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> Rick Rule, Doug Casey, Kenny McElroy, Jim Rogers</p>
+                        <p><strong>Organizations:</strong> Metalla Royalty, Franco Nevada, Wheaton Precious Metals, Alamos Gold, First Majestic Silver, Core Mining, Eldorado Gold, G Mining</p>
+                        <p><strong>Topics:</strong> gold investing, royalty business, AI in mining, market dynamics, future of mining</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> The integration of AI in the royalty business could lead to higher hit rates and increased shareholder value.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <details class="topic-details">
+            <summary class="topic-summary">RUSSIA<span class="topic-count">(1 videos)</span></summary>
+            <div class="topic-content">
+                <details class="channel-details">
+                    <summary class="channel-summary">IgorLipsits_1950<span class="channel-count">(1 videos)</span></summary>
+                    <div class="channel-content">
+                <div class="snippet-card" data-video-id="YUs5IVvtbOc">
+                    <label class="snippet-check" title="Select for playlist"><input type="checkbox" class="vid-check"></label>
+                    <span class="snippet-status"></span>
+                    <div class="snippet-title">
+                        <a href="https://www.youtube.com/watch?v=YUs5IVvtbOc" target="_blank">ЛИПСИЦ: ЭКОНОМИКА НА ИЗНОС (&quot;ПОЛЬСКОЕ РАДИО НА РУССКОМ&quot;) 29.12.2026</a>
+                    </div>
+                    <div class="snippet-meta">interview • 22m 10s • @igorlipsits_1950 • Jan 02, 2027 • 11,512 views • 734 likes</div>
+                    <div class="snippet-speakers"><strong>Speakers:</strong> Игорь Липсиц</div>
+                    <div class="snippet-summary">В этом эпизоде обсуждается энергетический кризис в России и его связь с международной политикой, включая ситуацию на Кубе и в США. Игорь Липсиц анализирует текущие экономические проблемы России и их последствия.</div>
+                    <div class="snippet-claims">
+                        <div class="snippet-claims-title">Key Claims:</div>
+                        <ul>
+                            <li>Кризис на Востоке влияет на энергетическую ситуацию в России.</li>
+                            <li>Существует угроза рационирования топлива в России.</li>
+                            <li>Россия сталкивается с высоким госдолгом и дефицитом бюджета.</li>
+                            <li>Инфляция в России может возрасти из-за эмиссионного финансирования.</li>
+                            <li>Ситуация на Кубе может повлиять на российско-американские отношения.</li>
+                        </ul>
+                    </div>
+                    <div class="snippet-details">
+                        <p><strong>People:</strong> None</p>
+                        <p><strong>Organizations:</strong> None</p>
+                        <p><strong>Topics:</strong> энергетический кризис, Куба, США, госдолг России, инфляция</p>
+                    </div>
+                    <div class="snippet-conclusion">
+                        <strong>Conclusion:</strong> Россия находится на грани финансовой катастрофы из-за войны и экономических проблем.
+                    </div>
+                </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <div class="footer">
+            Generated 2027-01-02 13:41:35
+        </div>
+    </div>
+    <div class="playlist-bar" id="plBar">
+        <span class="playlist-bar-msg"><span id="plCount">0</span> selected</span>
+        <button id="plBtn" type="button">Add to playlist</button>
+    </div>
+    <script src="assets/config.js"></script>
+    <script src="assets/playlist.js"></script>
+</body>
+</html>
